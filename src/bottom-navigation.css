@@ -12,10 +12,17 @@
 @media (max-width: 350px) { .home-leader-identity { gap: 5px; } .home-leader-identity .player-jersey { width: 28px; height: 35px; } }
 /* Portal dock avoids positioning against a transformed page ancestor. */
 :root { --bottom-nav-height: calc(62px + env(safe-area-inset-bottom)); }
-.gazalbet-coupon-dock { position: fixed; z-index: 1100; inset-inline: 0; bottom: calc(var(--bottom-nav-height) + 6px); display: flex; justify-content: center; padding-inline: 12px; pointer-events: none; }
-.gazalbet-coupon-dock .gazalbet-floating-slip { position: relative; left: auto; bottom: auto; transform: none; width: min(520px,100%); pointer-events: auto; min-height: 44px; padding: 11px 15px; }
+.gazalbet-coupon-dock { position: fixed; z-index: 1100; inset-inline: 0; bottom: calc(var(--bottom-nav-height) + 6px); display: flex; justify-content: flex-end; padding-inline: max(12px, env(safe-area-inset-right)); pointer-events: none; }
+.gazalbet-coupon-dock .gazalbet-floating-slip { position: relative; left: auto; bottom: auto; transform: none; width: auto; max-width: 100%; gap: 8px; pointer-events: auto; min-height: 44px; padding: 11px 15px; }
 .gazalbet-coupon-dock .gazalbet-slip-pulse { animation: gazalbet-coupon-bounce .65s ease-out; }
-@keyframes gazalbet-coupon-bounce { 0% { transform: translateY(10px) scale(.97); } 40% { transform: translateY(-5px) scale(1.025); box-shadow: 0 0 22px #ffbf2470; } 70% { transform: translateY(2px); } 100% { transform: none; } }
+@keyframes gazalbet-coupon-bounce { 0%, 100% { transform: none; } 60% { transform: scale(.98); } }
 body:has(.gazalbet-coupon-dock) .app-with-bottom-nav .active-live-shortcut { bottom: calc(var(--bottom-nav-height) + 76px); }
 body:has(.gazalbet-coupon-dock) .app-with-bottom-nav { padding-bottom: calc(var(--bottom-nav-height) + 76px); }
 @media (prefers-reduced-motion: reduce) { .gazalbet-coupon-dock .gazalbet-slip-pulse { animation: none; } }
+
+.gazalbet-floating-slip svg { width: 23px; height: 23px; flex-shrink: 0; }
+.gazalbet-ticket-flight { position: fixed; pointer-events: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #ffbf24; color: #181006; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .gazalbet-ticket-flight { display: none; } }
+
+.fantasy-home-shortcuts { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.fantasy-home-shortcuts > button { flex: 1; min-height: 44px; margin: 0; }

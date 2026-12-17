@@ -846,6 +846,11 @@ export default function FantasyHome() {
                 </p>
               </div>
 
+              <nav className="fantasy-home-shortcuts" aria-label="Consultas Fantasy">
+                <button type="button" className="fantasy__button fantasy__button--ghost" onClick={() => navigate("/fantasy/historial")}>Historial</button>
+                <button type="button" className="fantasy__button fantasy__button--ghost" onClick={() => navigate("/fantasy/ranking")}>Ranking</button>
+              </nav>
+
               {errorMsg && (
                 <p className="fantasy__message fantasy__message--error">
                   {errorMsg}
@@ -1170,22 +1175,6 @@ export default function FantasyHome() {
                       style={{ margin: 16 }}
                     >
                       Jugar Le Gazal · diversión
-                    </button>
-                    <button
-                      type="button"
-                      className="fantasy__button fantasy__button--ghost"
-                      onClick={() => navigate("/fantasy/historial")}
-                      style={{ margin: 16 }}
-                    >
-                      Ver historial
-                    </button>
-                    <button
-                      type="button"
-                      className="fantasy__button fantasy__button--ghost"
-                      onClick={() => navigate("/fantasy/ranking")}
-                      style={{ margin: 16 }}
-                    >
-                      Ver ranking Fantasy
                     </button>
                   </div>
                 </section>

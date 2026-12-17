@@ -1,3 +1,6 @@
+import SalamanderSymbol from "./SalamanderSymbol";
+import { LE_GAZAL_ASSETS } from "../assetPaths";
+
 export default function LeGazalRulesModal({ open, onClose }) {
   if (!open) {
     return null;
@@ -17,7 +20,11 @@ export default function LeGazalRulesModal({ open, onClose }) {
           <p>Le Gazal utiliza exclusivamente cervezas virtuales sobrantes de una jornada Fantasy con alineación válida. No tienen valor económico real.</p>
           <p>Si no juegas, el ahorro se conserva automáticamente. Jugar puede reducir tu saldo; las cervezas apostadas no están garantizadas.</p>
           <p>Puedes elegir cuánto saldo sobrante destinar a Le Gazal y apostar 1, 3, 5 o 10 🍺 por tirada.</p>
-          <p>Cuatro salamandras recogen símbolos de su color: amarilla → balón, rosa → silbato, azul → zapatilla y verde → canasta. El mapache es el anfitrión y no interviene en el tablero.</p>
+          <h3>Qué recoge cada salamandra</h3>
+          <div className="le-gazal-symbol-guide">
+            {[["yellow", "BALL", "Balón amarillo"], ["pink", "WHISTLE", "Silbato rosa"], ["blue", "SHOE", "Zapatilla azul"], ["green", "HOOP", "Canasta verde"]].map(([color, symbol, label]) => <div key={color}><img src={LE_GAZAL_ASSETS.salamanders[color]} alt="" /><span aria-hidden="true">→</span><SalamanderSymbol symbol={symbol} /><span>{label}</span></div>)}
+          </div>
+          <p>El mapache es el anfitrión y no interviene en el tablero.</p>
           <p>Cada recogida paga 0,05 × apuesta × multiplicador del suelo × multiplicador del bonus, en cervezas virtuales. Se conserva el saldo con dos decimales. El premio es siempre positivo, aunque sea menor que la apuesta.</p>
           <p>Las cuatro salamandras comparten una cadena por tirada: a las 5 recogidas se suma un extra de 0,30 × apuesta; a las 10, otro de 0,90 × apuesta; y a las 15, otro de 1,80 × apuesta. Los tres extras son acumulables y se cobran una sola vez cada uno. El suelo y los multiplicadores de scatter no multiplican estos extras. El contador vuelve a cero en cada tirada, también en las gratis.</p>
           <p>En cada tirada las cuatro salamandras aparecen en casillas aleatorias distintas. Alternan recorridos completos de símbolos compatibles arriba, derecha, abajo o izquierda, sin invadir ni atravesar a otra. Priorizan el recorrido visible con más recogidas y, en empate, el de mayor valor del suelo; después: arriba, derecha, abajo, izquierda. Sin objetivo, se quedan quietas.</p>
