@@ -475,7 +475,7 @@ export default function AdminPage({ tab = "jornadas" }) {
                         )}
                       </div>
                     </div>
-                    <button type="button" className="admin__button" style={{ marginTop: 10 }}
+                    <button type="button" className="admin__button admin__button--secondary" style={{ marginTop: 10 }}
                       aria-expanded={statusesGameweekId === gw.id}
                       onClick={() => setStatusesGameweekId((current) => current === gw.id ? null : gw.id)}>
                       {statusesGameweekId === gw.id ? "Cerrar estados" : "Gestionar estados"}

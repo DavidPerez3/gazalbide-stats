@@ -152,26 +152,12 @@
   margin-top: 14px;
 }
 
-.admin-players__primary,
-.admin-players__secondary,
 .admin-players__danger {
   min-height: 42px;
   border-radius: 11px;
   padding: 9px 13px;
   cursor: pointer;
   font-weight: 750;
-}
-
-.admin-players__primary {
-  border: 1px solid var(--color-gold);
-  background: var(--color-gold);
-  color: #111;
-}
-
-.admin-players__secondary {
-  border: 1px solid rgba(212, 175, 55, 0.32);
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--color-gold);
 }
 
 .admin-players__danger {

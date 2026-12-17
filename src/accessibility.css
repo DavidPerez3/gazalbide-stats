@@ -14,3 +14,6 @@
   :where(.app-with-bottom-nav, .admin-center) :where(.btn, .admin-module__action, .admin-subpage-back, .admin__button, .fantasy__button, .bottom-nav__link, .home-see-all, .nav__link--button):not(:disabled):not([aria-disabled="true"]):active { scale: .98; }
   :where(.app-with-bottom-nav, .admin-center) :where(.btn, .admin-module__action, .admin-subpage-back, .admin__button, .fantasy__button, .bottom-nav__link, .home-see-all, .nav__link--button) { transition: scale .12s ease; }
 }
+
+.footer-instagram { color: var(--color-gold); justify-content: center; min-width: 44px; }
+.footer-instagram svg { width: 24px; height: 24px; }

@@ -24,7 +24,7 @@ export default function AdminFantasyPage() {
       </header>
 
       <nav className="admin-filter-bar" aria-label="Gestión Fantasy">
-        {tabs.map(([id, label]) => <button key={id} type="button" className="btn" aria-pressed={tab === id} onClick={() => setParams({ tab: id }, { replace: true })}>{label}</button>)}
+        {tabs.map(([id, label]) => <button key={id} type="button" className="admin-subpage-back" aria-pressed={tab === id} onClick={() => setParams({ tab: id }, { replace: true })}>{label}</button>)}
       </nav>
       <section hidden={tab !== "pruebas"} className="card card--p" style={{ marginBottom: "1rem" }}>
         <p className="admin-center__eyebrow">QA · Solo administradores</p>

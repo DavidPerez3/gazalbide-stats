@@ -1,5 +1,6 @@
 import { parseGazalBetStake, totalGazalBetStake } from "../lib/gazalbetStake.js";
 import LeaguePreview from "../components/LeaguePreview.jsx";
+import CouponDialog from "../features/gazalbet/CouponDialog.jsx";
 import FloatingCoupon from "../features/gazalbet/FloatingCoupon.jsx";
 import { useSearchParams } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
@@ -170,7 +171,7 @@ export default function PorraPage() {
     <header className="gazalbet-hero"><img src={`${import.meta.env.BASE_URL}gazalbet-logo.webp`} alt="GazalBet" /><div className="gazalbet-hero__copy"><span>APUESTAS CON FICHAS VIRTUALES</span><h1>GazalBet</h1><p>Crea tus líneas, apuesta por separado o monta una combinada.</p></div><div className="gazalbet-balance"><small>Tu saldo</small><strong>{formatCredits(data.wallet?.balance)} 🪙</strong></div></header>
     <div className="gazalbet-limits"><span>Sin límite semanal</span><span>100 monedas iniciales</span><span>Rescate hasta 20 por jornada</span><span>Combinadas sin límite de selecciones</span></div>
     <nav className="gazalbet-tabs">{TABS.map(([value, label]) => <button key={value} className={tab === value ? "active" : ""} onClick={() => setTab(value)}>{label}</button>)}</nav>
-    {error && <div className="gazalbet-alert gazalbet-alert--error">{error}</div>}{message && <div className="gazalbet-alert gazalbet-alert--ok">{message}</div>}
+    {error && !slipOpen && <div className="gazalbet-alert gazalbet-alert--error" role="alert">{error}</div>}{message && <div className="gazalbet-alert gazalbet-alert--ok">{message}</div>}
     {isCurrentVoidNotice(data.notification, data.tickets) && <div className="gazalbet-alert gazalbet-alert--notice"><b>{data.notification.title}</b><span>{data.notification.body}</span></div>}
 
     {tab === "markets" && <section>
@@ -192,6 +193,26 @@ export default function PorraPage() {
     </section></div>}
 
     <FloatingCoupon count={selections.length} odds={combinedOdds} feedbackId={slipFeedback?.id} source={slipFeedback?.source} onOpen={() => setSlipOpen(true)} />
-    {slipOpen && selections.length > 0 && <div className="gazalbet-slip-backdrop" onClick={() => !saving && setSlipOpen(false)}><aside className="gazalbet-slip" onClick={(e) => e.stopPropagation()}><button className="gazalbet-slip__close" aria-label="Cerrar boleto" onClick={() => setSlipOpen(false)}>×</button><small>TU CUPÓN</small><h2>{selections.length} selecciones</h2><div className="gazalbet-slip-list">{selections.map((leg) => <div key={keyOf(leg)}><span>{leg.label}</span><strong>{Number(leg.odds).toFixed(2)}</strong><button aria-label={`Quitar ${leg.label}`} onClick={() => setSelections((all) => all.filter((item) => keyOf(item) !== keyOf(leg)))}>×</button></div>)}</div>{selections.length > 1 && <div className="gazalbet-ticket-modes"><button className={ticketMode === "singles" ? "active" : ""} onClick={() => setTicketMode("singles")}>Individuales</button><button className={ticketMode === "accumulator" ? "active" : ""} onClick={() => setTicketMode("accumulator")}>Combinada</button></div>}<label>{ticketMode === "singles" ? "Monedas por apuesta" : "Monedas apostadas"}</label><div className="gazalbet-stakes">{STAKES.map((value) => <button className={stakeAmount === value ? "active" : ""} onClick={() => setStake(String(value))} key={value}>{value}</button>)}</div><input className="gazalbet-stake-input" type="text" inputMode="decimal" value={stake} onChange={(e) => setStake(e.target.value)} aria-invalid={stakeAmount == null} aria-label="Cantidad personalizada"/><div className="gazalbet-return"><span>{ticketMode === "singles" ? `Total: ${formatCredits(totalStake)}` : `Cuota: ${combinedOdds.toFixed(2)}`}<small>Saldo: {formatCredits(balance)} monedas</small></span><strong>{ticketMode === "singles" ? "Simples" : `${formatCredits((stakeAmount || 0) * combinedOdds)} 🪙`}</strong></div><button className="gazalbet-confirm" disabled={saving || stakeAmount == null || totalStake > balance} onClick={confirm}>{saving ? "Confirmando…" : ticketMode === "singles" ? "Confirmar individuales" : "Confirmar combinada"}</button><p className="gazalbet-responsible">Solo monedas virtuales. Sin dinero real ni efecto sobre Fantasy.</p></aside></div>}
+    {slipOpen && selections.length > 0 && <CouponDialog saving={saving} onDismiss={() => setSlipOpen(false)}>
+      <p className="gazalbet-coupon-count">{selections.length} {selections.length === 1 ? "selección" : "selecciones"}</p>
+      <div className="gazalbet-slip-list">{selections.map((leg) => <div key={keyOf(leg)}>
+        <span>{leg.label}</span><strong>{Number(leg.odds).toFixed(2)}</strong>
+        <button type="button" disabled={saving} aria-label={`Quitar ${leg.label}`} onClick={() => {
+          if (selections.length === 1) setSlipOpen(false);
+          setSelections(all => all.filter(item => keyOf(item) !== keyOf(leg)));
+        }}>×</button>
+      </div>)}</div>
+      {selections.length > 1 && <div className="gazalbet-ticket-modes">
+        <button type="button" disabled={saving} aria-pressed={ticketMode === "singles"} className={ticketMode === "singles" ? "active" : ""} onClick={() => setTicketMode("singles")}>Individuales</button>
+        <button type="button" disabled={saving} aria-pressed={ticketMode === "accumulator"} className={ticketMode === "accumulator" ? "active" : ""} onClick={() => setTicketMode("accumulator")}>Combinada</button>
+      </div>}
+      <label htmlFor="gazalbet-stake">{ticketMode === "singles" ? "Monedas por apuesta" : "Monedas apostadas"}</label>
+      <div className="gazalbet-stakes">{STAKES.map(value => <button type="button" disabled={saving} className={stakeAmount === value ? "active" : ""} onClick={() => setStake(String(value))} key={value}>{value}</button>)}</div>
+      <input id="gazalbet-stake" className="gazalbet-stake-input" type="text" inputMode="decimal" disabled={saving} value={stake} onChange={event => setStake(event.target.value)} aria-invalid={stakeAmount == null} aria-label="Cantidad personalizada"/>
+      <div className="gazalbet-return"><span>{ticketMode === "singles" ? `Total: ${formatCredits(totalStake)}` : `Cuota: ${combinedOdds.toFixed(2)}`}<small>Saldo: {formatCredits(balance)} monedas</small></span><strong>{ticketMode === "singles" ? "Simples" : `${formatCredits((stakeAmount || 0) * combinedOdds)} 🪙`}</strong></div>
+      {error && <div className="gazalbet-alert gazalbet-alert--error" role="alert">{error}</div>}
+      <button type="button" className="gazalbet-confirm" disabled={saving || stakeAmount == null || totalStake > balance} onClick={confirm}>{saving ? "Confirmando…" : ticketMode === "singles" ? "Confirmar individuales" : "Confirmar combinada"}</button>
+      <p className="gazalbet-responsible">Solo monedas virtuales. Sin dinero real ni efecto sobre Fantasy.</p>
+    </CouponDialog>}
   </div>;
 }
