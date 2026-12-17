@@ -152,3 +152,6 @@
   .live-last-action{padding:5px}
   .live-inline-alert{top:66px}
 }
+
+.live-published-details > summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 700; }
+.live-setup__footer { flex-wrap: wrap; gap: .5rem; align-items: center; }

@@ -297,3 +297,5 @@
 .admin-module__action { text-decoration: none; }
 .admin-players__form-card summary { cursor: pointer; }
 .admin-players__form-card[open] summary { margin-bottom: 1rem; }
+
+.admin-subpage-back { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: fit-content; text-decoration: none; }

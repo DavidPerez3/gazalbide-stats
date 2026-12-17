@@ -1,10 +1,9 @@
+import AdminBackLink from "../components/AdminBackLink.jsx";
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { fetchGazalBetAdmin, formatDeadline, voidGazalBetMarket } from "../lib/gazalbet.js";
 import "../gazalbet.css";
 
 export default function AdminPorraPage() {
-  const navigate = useNavigate();
   const [markets, setMarkets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -33,7 +32,7 @@ export default function AdminPorraPage() {
   }
 
   return <div className="gazalbet-page">
-    <button type="button" className="porra-back" onClick={() => navigate("/admin")}>← Volver a Admin</button>
+    <AdminBackLink />
     <header className="gazalbet-hero">
       <img src={`${import.meta.env.BASE_URL}gazalbet-logo.webp`} alt="GazalBet" />
       <div className="gazalbet-hero__copy"><span>ADMIN · SUPERVISIÓN</span><h1>GazalBet</h1><p>Los mercados, cuotas, cierres y resultados son automáticos. Aquí solo puedes revisar o anular una incidencia.</p></div>
