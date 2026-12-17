@@ -1,7 +1,11 @@
-import { useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-export default function CouponDialog({ children, onDismiss, saving }) {
+export default function GazalBetDialog({ children, onDismiss, saving, variant = "coupon" }) {
+  const titleId = useId();
+  const builder = variant === "builder";
+  const title = builder ? "Elige tu mercado" : "Tu boleto";
+  const closeLabel = builder ? "Cerrar creador" : "Cerrar boleto";
   const ref = useRef(null);
   useLayoutEffect(() => {
     const dialog = ref.current;
@@ -20,13 +24,13 @@ export default function CouponDialog({ children, onDismiss, saving }) {
     };
   }, []);
   return createPortal(
-    <dialog ref={ref} className="gazalbet-slip gazalbet-coupon-dialog" aria-labelledby="gazalbet-coupon-title"
+    <dialog ref={ref} className={`gazalbet-dialog ${builder ? "gazalbet-builder gazalbet-dialog--builder" : "gazalbet-slip gazalbet-dialog--coupon"}`} aria-labelledby={titleId}
       onCancel={event => { event.preventDefault(); if (!saving) onDismiss(); }}
       onClick={event => { if (event.target === event.currentTarget && !saving) onDismiss(); }}>
-      <div className="gazalbet-coupon-dialog__content">
-        <header className="gazalbet-coupon-dialog__header">
-          <h2 id="gazalbet-coupon-title">Tu boleto</h2>
-          <button type="button" className="gazalbet-slip__close" aria-label="Cerrar boleto" disabled={saving} onClick={onDismiss}>×</button>
+      <div className="gazalbet-dialog__content">
+        <header className="gazalbet-dialog__header">
+          <h2 id={titleId}>{title}</h2>
+          <button type="button" className="gazalbet-slip__close" aria-label={closeLabel} disabled={saving} onClick={onDismiss}>×</button>
         </header>
         {children}
       </div>
