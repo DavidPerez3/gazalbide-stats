@@ -65,9 +65,18 @@ export function useLeGazalFantasy() {
   const [result, setResult] = useState(null);
   const [winningCellKeys, setWinningCellKeys] = useState([]);
   const [rulesOpen, setRulesOpen] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+  const [localReducedMotion, setLocalReducedMotion] = useState(() => {
+    try { return localStorage.getItem("legazal-reduced-motion") === "1"; } catch { return false; }
+  });
+  const [systemReducedMotion, setPrefersReducedMotion] = useState(
     getReducedMotionPreference
   );
+  const prefersReducedMotion = systemReducedMotion || localReducedMotion;
+  function toggleMotion() {
+    const next = !localReducedMotion;
+    setLocalReducedMotion(next);
+    try { localStorage.setItem("legazal-reduced-motion", next ? "1" : "0"); } catch { /* optional preference */ }
+  }
   const [bonusIntro, setBonusIntro] = useState(null);
   const [bonusSummary, setBonusSummary] = useState(null);
   const [coinBurstKey, setCoinBurstKey] = useState(0);
@@ -542,6 +551,7 @@ export function useLeGazalFantasy() {
     openRules: () => setRulesOpen(true),
     closeRules: () => setRulesOpen(false),
     prefersReducedMotion,
+    toggleMotion: systemReducedMotion ? null : toggleMotion,
     bonusIntro,
     closeBonusIntro: () => setBonusIntro(null),
     bonusSummary,

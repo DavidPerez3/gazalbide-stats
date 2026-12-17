@@ -1290,3 +1290,16 @@
 .le-gazal-chain-progress span { flex:1; }
 .le-gazal-chain-progress progress { width:70px; height:5px; accent-color:#edc743; }
 .le-gazal-living__effect--chain { left:50% !important; top:50% !important; padding:10px 14px; border:1px solid #ebc34b; border-radius:12px; background:#171308f2; color:#ffdf69; font-size:clamp(.8rem,2.8vw,1.3rem); }
+
+.le-gazal-last-result { margin: .5rem 0; padding: .65rem; border: 1px solid #ffffff24; border-radius: 10px; background: #131313; }
+.le-gazal-last-result h3 { margin: 0 0 .4rem; font-size: .9rem; }
+.le-gazal-last-result h3 small { font-weight: normal; color: #bbb; }
+.le-gazal-last-result dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin: 0; }
+.le-gazal-last-result dt { font-size: .72rem; color: #c4c4c4; }
+.le-gazal-last-result dd { margin: .2rem 0 0; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.le-gazal-reduced *, .le-gazal-reduced *::before, .le-gazal-reduced *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+
+.le-gazal-symbol-guide { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+.le-gazal-symbol-guide > div { display: grid; grid-template-columns: 36px auto 36px; align-items: center; justify-content: center; gap: .2rem; padding: .5rem; border: 1px solid #ffffff24; border-radius: 8px; }
+.le-gazal-symbol-guide > div > span:last-child { grid-column: 1/-1; text-align: center; font-size: .75rem; }
+.le-gazal-symbol-guide img, .le-gazal-symbol-guide svg { display: block; width: 36px; height: 36px; object-fit: contain; }

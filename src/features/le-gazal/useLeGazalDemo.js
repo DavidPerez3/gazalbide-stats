@@ -102,7 +102,7 @@ export function useLeGazalDemo() {
     setGrid(spinOutcome.finalGrid || spinOutcome.grid);
     setStoppedColumns(Array((spinOutcome.finalGrid || spinOutcome.grid)[0].length).fill(true));
     setIsSpinning(false);
-    setResult(spinOutcome);
+    setResult({ ...spinOutcome, bet_spent: currentBonusRemaining > 0 ? 0 : bet });
     if (spinOutcome.amountWon > 0) {
       setCoinBurstKey((previous) => previous + 1);
     }

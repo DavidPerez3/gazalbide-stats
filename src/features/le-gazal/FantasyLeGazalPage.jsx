@@ -130,7 +130,7 @@ export default function FantasyLeGazalPage() {
   }
 
   return (
-    <section className="le-gazal-page">
+    <section className={`le-gazal-page${state.prefersReducedMotion ? " le-gazal-reduced" : ""}`}>
       <div className="le-gazal-arena">
         <div className="le-gazal-cabinet">
           <header className="le-gazal-marquee">
@@ -187,6 +187,8 @@ export default function FantasyLeGazalPage() {
                 resultMessage={state.resultMessage}
                 sessionStats={state.sessionStats}
                 bonusState={state.bonusState}
+                reduceMotion={state.prefersReducedMotion}
+                onToggleMotion={state.toggleMotion}
               />
             </div>
 
