@@ -77,6 +77,8 @@ function PhotoInput({ file, onChange, player = null }) {
 export default function AdminPlayers() {
   const navigate = useNavigate();
   const [roster, setRoster] = useState([]);
+  const [search, setSearch] = useState("");
+  const filteredRoster = roster.filter(player => `${player.number} ${player.name}`.toLocaleLowerCase("es").includes(search.trim().toLocaleLowerCase("es")));
   const [reusablePlayers, setReusablePlayers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -373,8 +375,8 @@ export default function AdminPlayers() {
       {error && <div className="admin-players__notice admin-players__notice--error">{error}</div>}
       {message && <div className="admin-players__notice">{message}</div>}
 
-      <section className="card admin-players__form-card">
-        <h2 className="admin-players__section-title">Añadir a la plantilla actual</h2>
+      <details className="card admin-players__form-card">
+        <summary className="admin-players__section-title">Añadir a la plantilla actual</summary>
 
         <div className="admin-players__mode" role="tablist" aria-label="Tipo de alta">
           <button
@@ -463,20 +465,21 @@ export default function AdminPlayers() {
             </button>
           </div>
         </form>
-      </section>
+      </details>
 
       <section className="card admin-players__roster-card">
         <h2 className="admin-players__section-title">
           Plantilla {CURRENT_SEASON_ID} · {activeCount} activos
         </h2>
 
+        <label className="admin__label">Buscar jugador<input className="input" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Nombre o dorsal" /></label>
         {loading ? (
           <div className="text-dim">Cargando plantilla…</div>
         ) : roster.length === 0 ? (
           <div className="text-dim">Todavía no hay jugadores en la plantilla actual.</div>
-        ) : (
+        ) : filteredRoster.length === 0 ? <p className="text-dim">No hay jugadores que coincidan.</p> : (
           <div className="admin-players__roster">
-            {roster.map((player) => {
+            {filteredRoster.map((player) => {
               const editing = editingId === player.id;
               return (
                 <article

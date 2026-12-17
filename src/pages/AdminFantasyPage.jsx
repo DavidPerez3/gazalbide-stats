@@ -1,10 +1,13 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import AdminPage from "./AdminPage.jsx";
 import FantasyPriceProposalPanel from "../components/FantasyPriceProposalPanel.jsx";
 import "../admin.css";
 
 export default function AdminFantasyPage() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const tabs = [["jornadas", "Jornadas"], ["mercado", "Mercado"], ["configuracion", "Configuración"], ["pruebas", "Pruebas"]];
+  const tab = tabs.some(([id]) => id === params.get("tab")) ? params.get("tab") : "jornadas";
 
   return (
     <div className="admin-fantasy-page">
@@ -21,7 +24,10 @@ export default function AdminFantasyPage() {
         </button>
       </header>
 
-      <section className="card card--p" style={{ marginBottom: "1rem" }}>
+      <nav className="admin-filter-bar" aria-label="Gestión Fantasy">
+        {tabs.map(([id, label]) => <button key={id} type="button" className="btn" aria-pressed={tab === id} onClick={() => setParams({ tab: id }, { replace: true })}>{label}</button>)}
+      </nav>
+      <section hidden={tab !== "pruebas"} className="card card--p" style={{ marginBottom: "1rem" }}>
         <p className="admin-center__eyebrow">QA · Solo administradores</p>
         <h2 style={{ marginTop: "0.25rem" }}>🎰 Probar Le Gazal</h2>
         <p className="text-dim" style={{ marginBottom: "1rem" }}>
@@ -37,12 +43,12 @@ export default function AdminFantasyPage() {
         </button>
       </section>
 
-      <section className="admin-fantasy-page__proposal">
+      <section hidden={tab !== "mercado"} className="admin-fantasy-page__proposal">
         <FantasyPriceProposalPanel />
       </section>
 
-      <section className="admin-fantasy-page__settings">
-        <AdminPage />
+      <section hidden={tab === "pruebas"} className="admin-fantasy-page__settings">
+        <AdminPage tab={tab} />
       </section>
     </div>
   );
