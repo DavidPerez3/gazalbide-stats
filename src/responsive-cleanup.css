@@ -426,3 +426,64 @@ p,
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* Last-mile overrides loaded after legacy/mobile cleanup styles. */
+
+.compare-empty-season {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border-color: rgba(212, 175, 55, 0.24);
+}
+
+.compare-empty-season strong {
+  color: var(--color-gold);
+  font-size: 1rem;
+}
+
+.compare-empty-season span {
+  line-height: 1.5;
+}
+
+/* responsive-cleanup.css has a generic phone rule for the old Live shortcut.
+   Keep the compact pill truly tucked to one side after it is minimized. */
+@media (max-width: 560px) {
+  .active-live-shortcut.active-live-shortcut--minimized {
+    left: auto !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    width: auto !important;
+    min-width: 76px;
+    transform: none !important;
+  }
+
+  .active-live-shortcut:not(.active-live-shortcut--minimized) {
+    left: max(14px, env(safe-area-inset-left)) !important;
+    right: max(14px, env(safe-area-inset-right)) !important;
+    width: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Porra adds one more primary destination. Keep the shared menu usable on
+   small screens and compact desktop widths without clipping Admin/Salir. */
+@media (max-width: 1279px) {
+  .nav--open {
+    max-height: min(620px, calc(100dvh - 82px - env(safe-area-inset-top)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1279px) {
+  .navbar__toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav__link { min-height: 44px; display: flex; align-items: center; }
+}

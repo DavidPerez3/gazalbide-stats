@@ -30,16 +30,6 @@
   margin: 6px 0 0;
 }
 
-.admin-players__back {
-  min-height: 44px;
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  border-radius: 12px;
-  padding: 9px 13px;
-  color: var(--color-gold);
-  background: rgba(255, 255, 255, 0.035);
-  cursor: pointer;
-}
-
 .admin-players__notice {
   padding: 14px;
   border: 1px solid rgba(250, 204, 21, 0.3);

@@ -1,3 +1,4 @@
+import AdminBackLink from "../components/AdminBackLink.jsx";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import AdminPage from "./AdminPage.jsx";
 import FantasyPriceProposalPanel from "../components/FantasyPriceProposalPanel.jsx";
@@ -19,9 +20,7 @@ export default function AdminFantasyPage() {
             Mercado, precios, rasgos, jornadas, deadlines, propuestas automáticas y economía de la temporada.
           </p>
         </div>
-        <button type="button" className="admin-subpage-back" onClick={() => navigate("/admin")}>
-          ← Volver a Admin
-        </button>
+        <AdminBackLink />
       </header>
 
       <nav className="admin-filter-bar" aria-label="Gestión Fantasy">

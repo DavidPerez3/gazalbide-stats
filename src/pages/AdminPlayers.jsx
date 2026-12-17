@@ -1,5 +1,5 @@
+import AdminBackLink from "../components/AdminBackLink.jsx";
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import PlayerPhoto from "../components/PlayerPhoto.jsx";
 import AdminStaffSection from "../components/AdminStaffSection.jsx";
 import { getPlayers } from "../lib/data.js";
@@ -75,7 +75,6 @@ function PhotoInput({ file, onChange, player = null }) {
 }
 
 export default function AdminPlayers() {
-  const navigate = useNavigate();
   const [roster, setRoster] = useState([]);
   const [search, setSearch] = useState("");
   const filteredRoster = roster.filter(player => `${player.number} ${player.name}`.toLocaleLowerCase("es").includes(search.trim().toLocaleLowerCase("es")));
@@ -347,9 +346,7 @@ export default function AdminPlayers() {
             La plantilla de la temporada actual es independiente del histórico 2025-2026.
           </p>
         </div>
-        <button type="button" className="admin-players__back" onClick={() => navigate("/admin")}>
-          ← Volver a Admin
-        </button>
+        <AdminBackLink />
       </header>
 
       {schemaPending && (

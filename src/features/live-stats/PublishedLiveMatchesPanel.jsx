@@ -66,9 +66,8 @@ export default function PublishedLiveMatchesPanel() {
   }
 
   return (
-    <section className="card card--p">
-      <p className="live-kicker">Correcciones posteriores</p>
-      <h2>Publicaciones Live recientes</h2>
+    <details className="card card--p live-published-details">
+      <summary>Partidos publicados y correcciones ({matches.length})</summary>
       <p className="text-dim">
         Reabrir conserva la última versión oficial y su auditoría. La corrección solo sustituye esos datos cuando se publica una nueva versión completa.
       </p>
@@ -83,6 +82,6 @@ export default function PublishedLiveMatchesPanel() {
           </div>
         ))}
       </div>
-    </section>
+    </details>
   );
 }

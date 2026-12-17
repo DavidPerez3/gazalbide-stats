@@ -12,6 +12,7 @@ import {
   loadRemoteLiveSession,
   discardRemoteLiveSession,
 } from "../features/live-stats/supabaseSync.js";
+import AdminBackLink from "../components/AdminBackLink.jsx";
 import PublishedLiveMatchesPanel from "../features/live-stats/PublishedLiveMatchesPanel.jsx";
 import { getPlayers } from "../lib/data.js";
 import { supabase } from "../lib/supabaseClient.js";
@@ -39,6 +40,7 @@ export default function LiveStatsSetup() {
   const [recoverableSessions, setRecoverableSessions] = useState([]);
   const [recoveringId, setRecoveringId] = useState(null);
   const [recoveryError, setRecoveryError] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
 
   useEffect(() => {
     const id = params.get("match");
@@ -233,8 +235,18 @@ export default function LiveStatsSetup() {
     navigate("/admin/live");
   }
 
+  async function copyRoster() {
+    const names = players.filter(player => selectedSet.has(playerKey(player))).map(player => `${player.name} #${player.number}`);
+    const lines = [`Convocatoria · Gazalbide vs ${opponent || "Rival"}`, matchDate, ...names];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopyStatus("Convocatoria copiada.");
+    } catch { setCopyStatus("No se pudo copiar. Revisa los permisos del portapapeles."); }
+  }
+
   return (
     <div className="live-setup">
+      <AdminBackLink />
       <header className="live-setup__header">
         <div>
           <p className="live-kicker">Live Stats · {CURRENT_SEASON_ID}</p>
@@ -308,12 +320,12 @@ export default function LiveStatsSetup() {
               const isStarter = starterSet.has(id);
               return (
                 <article key={id} className={`live-roster-card${isSelected ? " live-roster-card--selected" : ""}${isStarter ? " live-roster-card--starter" : ""}`}>
-                  <button type="button" className="live-roster-card__main" onClick={() => toggleRoster(id)}>
+                  <button type="button" className="live-roster-card__main" aria-pressed={isSelected} onClick={() => toggleRoster(id)}>
                     <span className="live-roster-card__number">#{number}</span>
                     <span className="live-roster-card__name">{player.name}</span>
                     <span className="live-roster-card__state">{isSelected ? "Convocado" : "Fuera"}</span>
                   </button>
-                  <button type="button" className="live-roster-card__starter" disabled={!isSelected} onClick={() => toggleStarter(id)}>
+                  <button type="button" className="live-roster-card__starter" aria-pressed={isStarter} disabled={!isSelected} onClick={() => toggleStarter(id)}>
                     {isStarter ? "★ Titular" : "☆ Titular"}
                   </button>
                 </article>
@@ -321,6 +333,8 @@ export default function LiveStatsSetup() {
             })}
           </section>
           <div className="live-setup__footer">
+            <button type="button" className="admin-subpage-back" disabled={!selected.length} onClick={copyRoster}>Copiar convocatoria</button>
+            <span role="status">{copyStatus}</span>
             <button type="button" className="live-primary-action" onClick={startGame}>Entrar a Live Stats →</button>
           </div>
         </>
