@@ -1,8 +1,9 @@
 import MatchTimeline from "../components/MatchTimeline.jsx";
 import MatchNavigation from "../components/MatchNavigation.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import { loginPath } from "../lib/authDestination.js";
 import BestLineupCard from "../components/BestLineupCard.jsx";
 import {
   loadLiveCenterSnapshot,
@@ -70,6 +71,7 @@ function decorateFantasy(previous, next) {
 }
 
 function FantasyPanel({ fantasy, user, view, setView }) {
+  const location = useLocation();
   if (!user) {
     return (
       <section className="live-center__fantasy card card--p">
@@ -78,7 +80,7 @@ function FantasyPanel({ fantasy, user, view, setView }) {
           <b>LOGIN</b>
         </div>
         <p className="text-dim">El partido es público. Para ver equipos, capitán, sinergias y ranking Fantasy inicia sesión.</p>
-        <Link className="live-center__button" to="/login">Iniciar sesión</Link>
+        <Link className="live-center__button" to={loginPath(location.pathname + location.search)}>Iniciar sesión</Link>
       </section>
     );
   }
@@ -300,8 +302,9 @@ export default function LiveCenterPage() {
   }
 
   const phase = phaseCopy(snapshot.phase);
+  const finished = ["official", "review"].includes(snapshot.phase);
   const players = [...snapshot.players].sort((a, b) => {
-    if (a.onCourt !== b.onCourt) return a.onCourt ? -1 : 1;
+    if (!finished && a.onCourt !== b.onCourt) return a.onCourt ? -1 : 1;
     return Number(a.number || 0) - Number(b.number || 0);
   });
 
@@ -338,7 +341,7 @@ export default function LiveCenterPage() {
 
       <div className="live-center__grid">
         <section className="card card--p live-center__court-five">
-          <div className="live-center__section-heading"><div><span>EN PISTA</span><h2>Quinteto actual</h2></div></div>
+          <div className="live-center__section-heading"><div><span>{finished ? "AL FINAL DEL PARTIDO" : "EN PISTA"}</span><h2>{finished ? "Último quinteto" : "Quinteto actual"}</h2></div></div>
           <div className="live-center__five">
             {snapshot.players.filter((player) => player.onCourt).map((player) => (
               <div key={player.id}><b>#{player.number}</b><strong>{player.name}</strong><span>{player.stats.pts || 0} PTS · {player.stats.plus_minus > 0 ? "+" : ""}{player.stats.plus_minus || 0}</span></div>
@@ -368,8 +371,8 @@ export default function LiveCenterPage() {
             <thead><tr><th>Jugador</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>ROB</th><th>PF</th><th>+/-</th><th>PIR</th></tr></thead>
             <tbody>
               {players.map((player) => (
-                <tr key={player.id} className={player.onCourt ? "is-on-court" : ""}>
-                  <td><b>#{player.number}</b> {player.name}{player.onCourt ? <span className="live-center__on-court-dot">●</span> : null}</td>
+                <tr key={player.id} className={!finished && player.onCourt ? "is-on-court" : ""}>
+                  <td><b>#{player.number}</b> {player.name}{!finished && player.onCourt ? <span className="live-center__on-court-dot">●</span> : null}</td>
                   <td>{formatMinutes(player.playedMs)}</td>
                   <td>{player.stats.pts || 0}</td>
                   <td>{player.stats.reb || 0}</td>

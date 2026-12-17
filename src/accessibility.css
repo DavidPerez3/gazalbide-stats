@@ -8,3 +8,9 @@
 .table-wrap:focus-visible{outline-offset:-3px}
 
 .table .th-btn{min-height:44px}
+
+/* Subtle tactile feedback on ordinary controls, excluding the match recorder and animated game. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.app-with-bottom-nav, .admin-center) :where(.btn, .admin-module__action, .home-see-all, .nav__link--button):not(:disabled):not([aria-disabled="true"]):active { scale: .98; }
+  :where(.app-with-bottom-nav, .admin-center) :where(.btn, .admin-module__action, .home-see-all, .nav__link--button) { transition: scale .12s ease; }
+}

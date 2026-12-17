@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useAuth } from "../context/AuthContext.jsx";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
+
+import { consumeAuthDestination, rememberAuthDestination, safeAuthDestination } from "../lib/authDestination.js";
 
 export default function AuthPage() {
   const [mode, setMode] = useState("login"); // "login" | "register"
@@ -20,10 +22,12 @@ export default function AuthPage() {
 
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const destination = safeAuthDestination(params.get("returnTo"));
 
   useEffect(() => {
-    if (user) navigate("/");
-  }, [user, navigate]);
+    if (user) navigate(destination, { replace: true });
+  }, [user, navigate, destination]);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -37,6 +41,7 @@ export default function AuthPage() {
     setInfoMsg(null);
     setOauthLoading(true);
 
+    rememberAuthDestination(destination);
     const redirectTo = new URL(import.meta.env.BASE_URL, window.location.origin).href;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -46,6 +51,7 @@ export default function AuthPage() {
     });
 
     if (error) {
+      consumeAuthDestination();
       setOauthLoading(false);
       setErrorMsg(error.message);
     }
@@ -69,7 +75,7 @@ export default function AuthPage() {
       return;
     }
 
-    navigate("/");
+    navigate(destination, { replace: true });
   }
 
   async function handleRegister(e) {

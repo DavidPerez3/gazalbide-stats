@@ -137,6 +137,8 @@ export default function Home() {
     return { total, topPlayerId, topPlayer: techs[topPlayerId]?.name ?? topPlayerObj?.name ?? "—", topValue };
   }, [techs, players]);
 
+  const lastLive = [...matches].sort((a,b) => b.date.localeCompare(a.date)).find(m => Number(m.publication_version) > 0);
+
   return (
     <section className="home-dashboard">
       <PublicLiveBanner />
@@ -166,7 +168,7 @@ export default function Home() {
         {plannedGameweeks.filter(gw => gw.season_id === activeSeason.id).slice(0, 2).map(gw => <Link className="home-panel home-upcoming-row" key={gw.id} to="/fantasy"><div><strong>{gw.opponent || gw.name}</strong><span>{gw.name} · {gw.date}</span></div><span>Fantasy →</span></Link>)}
       </section>}
       {!loading && matches.length === 0 && <p className="home-panel home-empty">{activeSeason.current ? `Todavía no hay partidos publicados de ${matchType === 'friendly' ? 'amistosos' : 'liga'}. Puedes consultar temporadas anteriores.` : 'No hay partidos en esta temporada.'}</p>}
-      <div className="home-section-heading"><h2>{showAll ? 'Todos los partidos' : 'Últimos partidos'}</h2><span>{activeSeason.label}</span></div>
+      <div className="home-section-heading"><h2>{showAll ? 'Todos los partidos' : 'Últimos partidos'}</h2><Link className="calendar-live-link" to={lastLive ? `/live/${encodeURIComponent(lastLive.id)}` : "/partidos"}>{lastLive ? "Live Center →" : "Calendario →"}</Link></div>
       {showAll && <div className="home-filters">
         <input className="input" aria-label="Buscar por rival" placeholder="Buscar por rival…" value={q} onChange={event => setQ(event.target.value)} />
         <select className="input" aria-label="Orden por fecha" value={order} onChange={event => setOrder(event.target.value)}><option value="desc">Más recientes</option><option value="asc">Más antiguos</option></select>

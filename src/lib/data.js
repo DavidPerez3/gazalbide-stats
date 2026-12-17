@@ -9,6 +9,7 @@ import {
   CURRENT_SEASON_ID,
   LEGACY_SEASON_ID,
   getSeasonIdForDate,
+  getPreferredSeason,
   normaliseSeasonId,
 } from "./seasons.js";
 import { filterMatchCompetition } from "./matchCompetition.js";
@@ -18,16 +19,8 @@ const BASE = import.meta.env.BASE_URL;
 // Supabase is now the canonical stats source. VITE_STATS_SOURCE=json remains available
 // as an explicit emergency/legacy override while the static files are still kept.
 const STATS_SOURCE = String(import.meta.env.VITE_STATS_SOURCE || "supabase").toLowerCase();
-const SEASON_STORAGE_KEY = "gazalbide.activeSeason.v2";
-
 function resolveSeasonId(seasonId) {
-  if (seasonId) return seasonId;
-  try {
-    const stored = window.localStorage.getItem(SEASON_STORAGE_KEY);
-    return normaliseSeasonId(stored) || LEGACY_SEASON_ID;
-  } catch {
-    return LEGACY_SEASON_ID;
-  }
+  return seasonId || getPreferredSeason();
 }
 
 async function getJson(relativePath) {

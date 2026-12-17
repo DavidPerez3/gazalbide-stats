@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import PlayerJersey from "./PlayerJersey.jsx";
 import "../bottom-navigation.css";
 import { useEffect, useMemo, useState } from "react";
@@ -116,9 +117,10 @@ export default function DashboardHighlights({ seasonId, matchType = "league" }) 
     };
   }, [seasonAgg]);
 
+  const playerPath = name => `/jugador/${encodeURIComponent(name)}`;
   if (loading) return <p className="text-dim" role="status">Cargando destacados…</p>;
   return <div className="home-highlights">
-    {lastMatch && lastGameMVP && <article className="home-panel home-mvp">
+    {lastMatch && lastGameMVP && <Link className="home-panel home-mvp home-highlight-link" to={playerPath(lastGameMVP.name)} aria-label={`Ver perfil de ${lastGameMVP.name}, MVP del último partido`}>
       <PlayerJersey number={lastGameMVP.number} />
       <div className="home-mvp-identity">
         <span className="home-eyebrow">MVP · Último partido</span>
@@ -129,16 +131,22 @@ export default function DashboardHighlights({ seasonId, matchType = "league" }) 
         {[[lastGameMVP.pir ?? lastGameMVP.eff ?? 0, 'VAL'], [lastGameMVP.pts, 'PTS'], [lastGameMVP.reb, 'REB'], [lastGameMVP.ast, 'AST']].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
         <div className="home-mvp-shots"><strong>{lastGameMVP.fg}</strong><span>TC · {lastGameMVP.fgPct.replace('.', ',')} %</span></div>
       </div>
-    </article>}
+    </Link>}
     <div className="home-leaders">
-      <article className="home-panel home-leader">
+      <HighlightCard player={topFG} path={playerPath} label="Mejor porcentaje de tiro">
         <span className="home-eyebrow">Mejor % de tiro</span>
         {topFG ? <><div className="home-leader-identity"><PlayerJersey number={topFG.number} /><h3>{topFG.name}</h3></div><strong className="home-leader-value">{topFG.pct.replace('.', ',')} %</strong><p>{topFG.made}/{topFG.att} TC</p></> : <p>Mínimo {MIN_FGA_FOR_TOP_FG} intentos</p>}
-      </article>
-      <article className="home-panel home-leader">
+      </HighlightCard>
+      <HighlightCard player={topAssist?.total} path={playerPath} label="Más asistencias">
         <span className="home-eyebrow">Más asistencias</span>
         {topAssist ? <><div className="home-leader-identity"><PlayerJersey number={topAssist.total.number} /><h3>{topAssist.total.name}</h3></div><strong className="home-leader-value">{topAssist.total.val}</strong><p>asistencias</p></> : <p>Sin datos</p>}
-      </article>
+      </HighlightCard>
     </div>
   </div>;
+}
+
+function HighlightCard({ player, path, label, children }) {
+  return player?.name
+    ? <Link className="home-panel home-leader home-highlight-link" to={path(player.name)} aria-label={`Ver perfil de ${player.name}, ${label}`}>{children}</Link>
+    : <article className="home-panel home-leader">{children}</article>;
 }
