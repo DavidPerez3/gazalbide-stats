@@ -40,3 +40,14 @@ export function getSeasonIdForDate(dateValue) {
 export function getSeason(seasonId) {
   return SEASONS.find((season) => season.id === seasonId) || SEASONS[0];
 }
+
+// The previous default selected the empty historical archive. Start fresh with
+// the current season, then remember an explicit choice in the new selector.
+export const SEASON_STORAGE_KEY = "gazalbide.activeSeason.v3";
+export function getPreferredSeason() {
+  try {
+    return normaliseSeasonId(window.localStorage.getItem(SEASON_STORAGE_KEY)) || CURRENT_SEASON_ID;
+  } catch {
+    return CURRENT_SEASON_ID;
+  }
+}

@@ -8,6 +8,7 @@ import { createHashRouter, Navigate, RouterProvider } from "react-router-dom";
 
 import App from "./App.jsx";
 import Home from "./pages/Home.jsx";
+import CalendarPage from "./pages/CalendarPage.jsx";
 import Match from "./pages/Match.jsx";
 import LiveCenterPage from "./pages/LiveCenterPage.jsx";
 import Players from "./pages/Players.jsx";
@@ -65,6 +66,7 @@ async function startApp() {
       element: <App />,
       children: [
         { index: true, element: <Home /> },
+        { path: "partidos", element: <CalendarPage /> },
         { path: "ayuda", element: <HelpPage /> },
         { path: "*", element: <NotFoundPage /> },
         { path: "partido/:id", element: <Match /> },

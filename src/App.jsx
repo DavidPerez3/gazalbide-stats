@@ -85,6 +85,7 @@ export default function App() {
         <div className="container">© {new Date().getFullYear()} Gazalbide CB
           <nav aria-label="Ayuda e información legal" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: ".5rem" }}>
             <Link to="/ayuda">Ayuda</Link>
+            <a href="https://www.instagram.com/gazalbide_cb/" target="_blank" rel="noopener noreferrer">Instagram · @gazalbide_cb</a>
             <a href={`${import.meta.env.BASE_URL}privacidad.html`}>Privacidad</a>
             <a href={`${import.meta.env.BASE_URL}condiciones.html`}>Condiciones de uso</a>
           </nav>

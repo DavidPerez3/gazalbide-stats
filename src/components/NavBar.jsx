@@ -66,6 +66,7 @@ export default function Navbar() {
           <NavLink to="/" className={link} onClick={handleLinkClick}>
             Inicio
           </NavLink>
+          <NavLink to="/partidos" className={link} onClick={handleLinkClick}>Partidos</NavLink>
           <NavLink to="/jugadores" className={link} onClick={handleLinkClick}>
             Jugadores
           </NavLink>
