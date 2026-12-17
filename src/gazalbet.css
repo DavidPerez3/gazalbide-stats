@@ -16,9 +16,7 @@
 .gazalbet-section-title{margin:24px 2px 12px;font-size:1.05rem;color:#dad6cf;text-transform:uppercase;letter-spacing:.08em}
 .gazalbet-builder-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0;padding:18px 20px;border:1px solid #ffb51488;border-radius:16px;background:linear-gradient(135deg,#2a1a09,#15100a);color:#fff;text-align:left;box-shadow:0 12px 35px #0007}
 .gazalbet-builder-cta span{display:grid;gap:4px}.gazalbet-builder-cta small{color:#ffb514;font-weight:900;letter-spacing:.13em}.gazalbet-builder-cta strong{font-size:1.05rem}.gazalbet-builder-cta b{padding:10px 13px;border-radius:10px;background:#ffb514;color:#171008;white-space:nowrap}.gazalbet-builder-cta:disabled{opacity:.45}
-.gazalbet-modal-backdrop{position:fixed;z-index:1250;inset:0;display:grid;place-items:center;background:#000c;padding:18px}
-.gazalbet-builder{position:relative;width:min(520px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:24px;border:1px solid #ffb51466;border-radius:22px;background:#111;box-shadow:0 30px 90px #000}
-.gazalbet-builder>small{color:#ffb514;font-size:.72rem;font-weight:900;letter-spacing:.16em}.gazalbet-builder h2{margin:5px 0 18px}.gazalbet-builder label,.gazalbet-slip label{display:block;margin:16px 0 7px;color:#aaa49a;font-size:.82rem;font-weight:800}
+.gazalbet-builder label,.gazalbet-slip label{display:block;margin:16px 0 7px;color:#aaa49a;font-size:.82rem;font-weight:800}
 .gazalbet-builder select{width:100%;padding:13px;border:1px solid #ffffff22;border-radius:11px;background:#202020;color:#fff;font-weight:800}
 .gazalbet-builder-types{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}.gazalbet-builder-types button{padding:11px 7px;border:1px solid #ffffff1c;border-radius:9px;background:#202020;color:#d6d2ca;font-weight:900}.gazalbet-builder-types button.active{border-color:#ffb514;background:#ffb51418;color:#ffca48}
 .gazalbet-category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.gazalbet-category-grid button,.gazalbet-direction button,.gazalbet-ticket-modes button{padding:10px 8px;border:1px solid #ffffff1c;border-radius:9px;background:#202020;color:#d6d2ca;font-weight:800}.gazalbet-category-grid button.active,.gazalbet-direction button.active,.gazalbet-ticket-modes button.active{border-color:#ffb514;background:#ffb51418;color:#ffca48}
@@ -28,7 +26,7 @@
 .gazalbet-stakes{grid-template-columns:repeat(5,1fr)}.gazalbet-stake-input{width:100%;box-sizing:border-box;margin-top:9px;padding:12px;border:1px solid #ffb51455;border-radius:10px;background:#080808;color:#fff;font-size:1rem;font-weight:900;text-align:center}
 .gazalbet-history .void{color:#ffbf24}.gazalbet-history-legs{display:grid;gap:5px;margin:7px 0}.gazalbet-history-legs h3{display:flex;align-items:center;gap:8px;margin:0}.gazalbet-history-legs h3 b{padding:3px 6px;border:1px solid #ffb51466;border-radius:6px;color:#ffbf24;font-size:.6rem}.gazalbet-history p{margin:6px 0 0;color:#ffbf24;font-size:.75rem;font-weight:800}
 .gazalbet-live{display:grid;gap:16px}.gazalbet-live__head{display:flex;justify-content:space-between;align-items:center;gap:15px}.gazalbet-live__head small{color:#ffb514;font-weight:900;letter-spacing:.1em}.gazalbet-live__head h2{margin:3px 0 0}.gazalbet-live__head>span{display:grid;text-align:right;color:#fff;font-size:1.5rem;font-weight:1000}.gazalbet-live__head>span small{font-size:.58rem}.gazalbet-live-tickets{display:grid;gap:12px}.gazalbet-live-ticket{overflow:hidden;border:1px solid #ffffff13;border-radius:15px;background:#101010}.gazalbet-live-ticket>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#ffffff05}.gazalbet-live-ticket>header div{display:grid;gap:3px}.gazalbet-live-ticket>header small{color:#9f988d;font-size:.65rem;font-weight:900;letter-spacing:.08em}.gazalbet-live-ticket>header strong{font-size:.82rem}.gazalbet-live-ticket>header>b{padding:5px 8px;border-radius:7px;background:#ffffff0c;color:#aaa;font-size:.7rem}.gazalbet-live-ticket>header>b.void,.gazalbet-live-ticket>header>b.won{background:#ffb51416;color:#ffbf24}.gazalbet-live-ticket>header>b.lost{color:#ff8585}.gazalbet-live-legs{display:grid}.gazalbet-live-leg{display:grid;grid-template-columns:25px 1fr auto;align-items:start;gap:10px;padding:15px 16px;border-top:1px solid #ffffff0c}.gazalbet-live-leg>i{display:grid;place-items:center;width:21px;height:21px;border:1px solid #6d675f;border-radius:50%;color:#aaa;font-size:.65rem;font-style:normal}.gazalbet-live-leg>div{min-width:0;display:grid;gap:5px}.gazalbet-live-leg>div>strong{font-size:.86rem}.gazalbet-live-leg>div>span{color:#999187;font-size:.72rem}.gazalbet-live-leg>b{color:#ffbf24;font-size:.75rem}.gazalbet-live-leg.void{opacity:.72}.gazalbet-progress{position:relative;height:7px;margin-top:4px;border-radius:999px;background:#343434}.gazalbet-progress em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9d5700,#ffb514);transition:width .35s ease}.gazalbet-progress mark{position:absolute;top:-3px;width:2px;height:13px;background:#f4eee4;border-radius:2px;transform:translateX(-1px)}.gazalbet-live-leg.behind .gazalbet-progress em{background:linear-gradient(90deg,#7c2b23,#e1664f)}.gazalbet-live-leg.void .gazalbet-progress em{background:#777}
-@media(max-width:760px){.gazalbet-modal-backdrop{padding:0;place-items:end}.gazalbet-builder{width:100%;max-height:91vh;border-radius:22px 22px 0 0}.gazalbet-category-grid{grid-template-columns:repeat(2,1fr)}.gazalbet-builder-types{grid-template-columns:1fr}.gazalbet-builder-cta{padding:15px}.gazalbet-builder-cta b{font-size:.75rem}.gazalbet-floating-slip{bottom:12px}.gazalbet-history article{flex-direction:column}.gazalbet-history article>div:last-child{text-align:left}.gazalbet-stakes{grid-template-columns:repeat(5,1fr)}.gazalbet-tabs{grid-template-columns:repeat(2,1fr);position:static}.gazalbet-live__head{align-items:flex-start}.gazalbet-live-leg{grid-template-columns:22px 1fr}.gazalbet-live-leg>b{grid-column:2}.gazalbet-panel.gazalbet-live{padding:15px}}
+@media(max-width:760px){.gazalbet-category-grid{grid-template-columns:repeat(2,1fr)}.gazalbet-builder-types{grid-template-columns:1fr}.gazalbet-builder-cta{padding:15px}.gazalbet-builder-cta b{font-size:.75rem}.gazalbet-floating-slip{bottom:12px}.gazalbet-history article{flex-direction:column}.gazalbet-history article>div:last-child{text-align:left}.gazalbet-stakes{grid-template-columns:repeat(5,1fr)}.gazalbet-tabs{grid-template-columns:repeat(2,1fr);position:static}.gazalbet-live__head{align-items:flex-start}.gazalbet-live-leg{grid-template-columns:22px 1fr}.gazalbet-live-leg>b{grid-column:2}.gazalbet-panel.gazalbet-live{padding:15px}}
 
 /* Live tracking and ticket history */
 .gazalbet-live-selector{display:grid;gap:7px;color:#c9c1b5;font-size:.8rem;font-weight:800}
@@ -65,18 +63,21 @@
 @media(max-width:760px){.gazalbet-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.gazalbet-slip{max-height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:360px){.gazalbet-hero{grid-template-columns:72px minmax(0,1fr);gap:10px}.gazalbet-hero img{width:72px;height:72px}.gazalbet-hero h1{font-size:2rem}.gazalbet-live__head{flex-wrap:wrap}.gazalbet-live__head>span{text-align:left}}
 
-/* Native modal keeps one scrolling surface and prevents page interaction. */
-.gazalbet-coupon-dialog { --gb-gold: #ffbf24; position: fixed; inset: auto 16px 16px auto; margin: 0; width: min(440px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; color: #f7f7f3; background: #111713; overflow-y: auto; overscroll-behavior: contain; }
-.gazalbet-coupon-dialog::backdrop { background: #000a; }
-.gazalbet-coupon-dialog__content { padding: 18px 22px 12px; }
-.gazalbet-coupon-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.gazalbet-coupon-dialog__header h2 { margin: 0; font-size: 1.35rem; }
-.gazalbet-coupon-dialog__header .gazalbet-slip__close { position: static; min-width: 44px; min-height: 44px; line-height: 1; cursor: pointer; }
+/* Shared native modal keeps one scrolling surface and prevents page interaction. */
+.gazalbet-dialog { --gb-gold: #ffbf24; position: fixed; inset: auto 16px 16px auto; margin: 0; width: min(440px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; color: #f7f7f3; background: #111713; overflow-y: auto; overscroll-behavior: contain; }
+.gazalbet-dialog::backdrop { background: #000a; }
+.gazalbet-dialog__content { padding: 18px 22px 12px; }
+.gazalbet-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gazalbet-dialog__header h2 { margin: 0; font-size: 1.35rem; }
+.gazalbet-dialog__header .gazalbet-slip__close { position: static; min-width: 44px; min-height: 44px; line-height: 1; cursor: pointer; }
 .gazalbet-coupon-count { font-size: .85rem; color: #abb5ad; margin: 0; }
-.gazalbet-coupon-dialog .gazalbet-slip-list > div { grid-template-columns: minmax(0,1fr) auto 40px; }
-.gazalbet-coupon-dialog .gazalbet-slip-list button { min-width: 40px; min-height: 44px; cursor: pointer; }
-.gazalbet-coupon-dialog .gazalbet-confirm:disabled { opacity: .6; cursor: not-allowed; }
+.gazalbet-dialog--coupon .gazalbet-slip-list > div { grid-template-columns: minmax(0,1fr) auto 40px; }
+.gazalbet-dialog--coupon .gazalbet-slip-list button { min-width: 40px; min-height: 44px; cursor: pointer; }
+.gazalbet-dialog .gazalbet-confirm:disabled { opacity: .6; cursor: not-allowed; }
+ .gazalbet-dialog--builder { inset: 0; margin: auto; width: min(520px,calc(100% - 32px)); border: 1px solid #ffb51466; border-radius: 22px; background: #111; box-shadow: 0 30px 90px #000; }
+.gazalbet-dialog--builder .gazalbet-dialog__header { margin-bottom: 12px; }
+.gazalbet-dialog--builder .gazalbet-range { touch-action: pan-y; }
 @media (max-width:760px) {
-  .gazalbet-coupon-dialog { inset: auto 0 0; width: 100%; max-height: calc(100dvh - max(12px,env(safe-area-inset-top))); border-radius: 22px 22px 0 0; }
-  .gazalbet-coupon-dialog__content { padding: 14px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .gazalbet-dialog, .gazalbet-dialog--builder { margin: 0; inset: auto 0 0; width: 100%; max-height: calc(100dvh - max(12px,env(safe-area-inset-top))); border-radius: 22px 22px 0 0; }
+  .gazalbet-dialog__content { padding: 14px 16px calc(12px + env(safe-area-inset-bottom)); }
 }
