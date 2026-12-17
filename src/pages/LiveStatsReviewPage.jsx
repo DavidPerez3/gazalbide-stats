@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import {
   buildLiveReviewSnapshot,
   reopenFinalPeriodForCorrection,
+  confirmLateFinalActions,
+  planLateFinalClose,
 } from "../features/live-stats/liveReview.js";
 import { publishLiveReview } from "../features/live-stats/livePublication.js";
 import { clearLiveSession } from "../features/live-stats/localSession.js";
@@ -133,6 +135,13 @@ export default function LiveStatsReviewPage() {
     return totals;
   }, {});
 
+  const lateRepair = planLateFinalClose(snapshot, "preview", "preview");
+  function confirmLate() {
+    if (!window.confirm("¿Confirmar que las acciones registradas a 0:00 pertenecen al último periodo? Se conservarán las acciones y se volverá a cerrar el periodo.")) return;
+    try { confirmLateFinalActions(); setActionError(""); setRefreshKey(value => value + 1); }
+    catch (error) { setActionError(error.message); }
+  }
+
   function openHistory() {
     navigate("/admin/live?panel=history");
   }
@@ -238,7 +247,7 @@ export default function LiveStatsReviewPage() {
             {issues.map((issue) => (
               <article key={issue.code} className={`live-review__issue live-review__issue--${issue.level}`}>
                 <span>{issueLabel(issue.level)}</span>
-                <div><strong>{issue.title}</strong><p>{issue.detail}</p></div>
+                <div><strong>{issue.title}</strong><p>{issue.detail}</p>{issue.code === "events-after-final-end" && lateRepair && <button className="btn" type="button" onClick={confirmLate}>Confirmar {lateRepair.count} acciones al final</button>}</div>
               </article>
             ))}
           </div>

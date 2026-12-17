@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { validateLiveReview } from "./liveReview.js";
+import { validateLiveReview, planLateFinalClose } from "./liveReview.js";
 
 vi.mock("./localSession.js", () => ({
   loadLiveEvents: vi.fn(),
@@ -56,4 +56,15 @@ describe("Live review after recovering a synced session", () => {
       { ...action, id: "void-late", client_sequence: 252, is_void: true },
     ])).toEqual([]);
   });
+});
+
+it("can explicitly reclose a final period after a late 0:00 action, preserving audit and action", () => {
+  const scoring = { ...action, id: "late", client_sequence: 252, clock_ms: 0 };
+  const state = { period: 4, clockMs: 0, clockRunning: false };
+  const planned = planLateFinalClose({ state, events: [action, end, scoring] }, "now", "new-end");
+  expect(planned.count).toBe(1);
+  expect(planned.events.find(e => e.id === "end")).toMatchObject({ is_void: true, void_reason: "review_reclose_late_actions" });
+  expect(planned.events.find(e => e.id === "late")).toEqual(scoring);
+  expect(planned.events.at(-1)).toMatchObject({ id: "new-end", event_type: "PERIOD_END", period: 4, clock_ms: 0 });
+  expect(planLateFinalClose({ state, events: [action, end, { ...scoring, clock_ms: 5000 }] })).toBeNull();
 });

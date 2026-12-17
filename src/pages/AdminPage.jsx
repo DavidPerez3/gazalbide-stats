@@ -1,14 +1,12 @@
 import ScheduleMatchForm from "../components/ScheduleMatchForm.jsx";
 import { Link } from "react-router-dom";
 import React, { useEffect, useState } from "react";
-import { useAuth } from "../context/AuthContext.jsx";
 import { supabase } from "../lib/supabaseClient.js";
 import { CURRENT_SEASON_ID } from "../lib/seasons.js";
 import { getFantasySeasonStatus, loadFantasyCoaches, loadFantasyMarket, loadFantasyTraitConfig, replaceFantasyTraitAssignments, setFantasySeasonReady } from "../lib/fantasyMarket.js";
 import FantasyGameweekStatuses from "../components/FantasyGameweekStatuses.jsx";
 
-export default function AdminPage() {
-  const { user, profile } = useAuth();
+export default function AdminPage({ tab = "jornadas" }) {
   const [gameweeks, setGameweeks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
@@ -186,9 +184,6 @@ export default function AdminPage() {
 
 
 
-  const adminName =
-    profile?.username || user?.email?.split("@")[0] || "admin";
-
   const readinessItems = [
     {
       key: "roster",
@@ -220,14 +215,6 @@ export default function AdminPage() {
     <div className="admin">
       <div className="container">
         <div className="admin__card">
-          <header className="admin__header">
-            <h1 className="admin__title">Panel Admin</h1>
-            <p className="admin__subtitle">
-              Hola <strong>{adminName}</strong>, aquí puedes gestionar las{" "}
-              <strong>jornadas Fantasy</strong>.
-            </p>
-          </header>
-
           {errorMsg && (
             <p className="admin__message admin__message--error">{errorMsg}</p>
           )}
@@ -238,7 +225,7 @@ export default function AdminPage() {
           )}
 
           {/* Preparación general de la temporada Fantasy */}
-          <section className="admin__section">
+          <section className="admin__section" hidden={tab !== "configuracion"}>
             <h2 className="admin__section-title">Preparación Fantasy {CURRENT_SEASON_ID}</h2>
             <p className="admin__text">
               Este control solo permite o bloquea la creación de nuevas jornadas. Activarlo no crea una jornada ni abre un deadline por sí solo.
@@ -313,7 +300,7 @@ export default function AdminPage() {
           </section>
 
           {/* Rasgos Fantasy de la temporada */}
-          <section className="admin__section">
+          <section className="admin__section" hidden={tab !== "configuracion"}>
             <h2 className="admin__section-title">Rasgos Fantasy {CURRENT_SEASON_ID}</h2>
             <p className="admin__text">
               Se guardan por identidad y temporada. Julen Power se activa cuando dos jugadores con JP coinciden en el quinteto.
@@ -369,7 +356,7 @@ export default function AdminPage() {
           </section>
 
           {/* Mercado Fantasy de la temporada */}
-          <section className="admin__section">
+          <section className="admin__section" hidden={tab !== "mercado"}>
             <h2 className="admin__section-title">Precios Fantasy {CURRENT_SEASON_ID}</h2>
             <p className="admin__text">
               Precios de apertura: presupuesto base {marketStatus?.baseBudget ?? 80} 🍺. Una alineación de cinco jugadores debe ser viable; los precios de jornadas futuras se proponen según rendimiento y se revisan antes de aplicarse. Le Gazal solo afecta al ahorro con un tope de 30 🍺, no al precio de cada jugador.
@@ -425,11 +412,11 @@ export default function AdminPage() {
           </section>
 
           {/* Formulario creación de jornada */}
-          <section className="admin__section">
+          <section className="admin__section" hidden={tab !== "jornadas"}>
             <h2 className="admin__section-title">Crear nueva jornada</h2>
             <p className="admin__text">
-              Crea una <strong>gameweek</strong> indicando fecha, rival y
-              deadline para que la gente cierre sus equipos.
+              Crea una <strong>jornada</strong> indicando fecha, rival y
+              hora de cierre para que la gente cierre sus equipos.
             </p>
             {marketStatus && (
               <p className={marketStatus.marketReady ? "admin__message admin__message--success" : "admin__message admin__message--error"}>
@@ -441,7 +428,7 @@ export default function AdminPage() {
           </section>
 
           {/* Lista de jornadas existentes */}
-          <section className="admin__section">
+          <section className="admin__section" hidden={tab !== "jornadas"}>
             <h2 className="admin__section-title">Jornadas existentes</h2>
 
             {loading ? (
@@ -457,7 +444,7 @@ export default function AdminPage() {
                     <div className="admin__list-main">
                       <div>
                         <div className="admin__gw-name">
-                          {gw.name || `Gameweek #${gw.id}`}
+                          {gw.name || `Jornada #${gw.id}`}
                         </div>
                         <div className="admin__gw-sub">
                           {gw.date} {gw.opponent && ` · vs ${gw.opponent}`}
@@ -465,10 +452,10 @@ export default function AdminPage() {
                       </div>
                       <div className="admin__gw-meta">
                         <span className="admin__tag admin__tag--status">
-                          {gw.status}
+                          {{ scheduled: "Programada", played: "Disputada", scored: "Puntuada" }[gw.status] || gw.status}
                         </span>
                         <span className="admin__gw-deadline">
-                          Deadline:{" "}
+                          Cierre:{" "}
                           {new Date(gw.deadline).toLocaleString("es-ES", {
                             day: "2-digit",
                             month: "2-digit",

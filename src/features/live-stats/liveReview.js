@@ -292,7 +292,7 @@ export function validateLiveReview(snapshot) {
         "error",
         "events-after-final-end",
         "Hay acciones registradas después del fin del partido",
-        `Se han encontrado ${eventsAfterEnd.length} acciones posteriores a PERIOD_END.`
+        `Se han encontrado ${eventsAfterEnd.length} acciones posteriores al cierre. Si se anotaron a 0:00 en el último periodo, confirma que pertenecen al final del partido.`
       ));
     }
   }
@@ -489,4 +489,37 @@ export function reopenFinalPeriodForCorrection() {
   });
 
   return { period: currentPeriod };
+}
+
+// The recorder may receive a final action after the 0:00 marker. Preserve
+// the original marker in the audit trail and close again after those actions.
+export function planLateFinalClose(snapshot, now = new Date().toISOString(), id = crypto.randomUUID()) {
+  if (!snapshot?.state || snapshot.state.clockRunning || snapshot.state.clockMs !== 0 || snapshot.state.period < 4) return null;
+  const period = Number(snapshot.state.period);
+  const ordered = activeEvents(snapshot.events);
+  const end = [...ordered].reverse().find(e => e.event_type === LIVE_EVENT.PERIOD_END && Number(e.period) === period);
+  if (!end) return null;
+  const late = ordered.filter(e => eventSequence(e) > eventSequence(end));
+  // Do not guess a period, timestamp or substitution order.
+  if (!late.length || late.some(e => e.subject === "system" || Number(e.period) !== period || e.clock_ms == null || Number(e.clock_ms) !== 0 || [LIVE_EVENT.SUBSTITUTION, LIVE_EVENT.SUB_IN, LIVE_EVENT.SUB_OUT].includes(e.event_type))) return null;
+  return {
+    count: late.length,
+    events: [...snapshot.events.map(e => e.id === end.id ? {
+      ...e, is_void: true, voided_at: now, void_reason: "review_reclose_late_actions",
+      metadata: { ...e.metadata, reclosedAt: now },
+    } : e), {
+      id, client_created_at: now, period, clock_ms: 0, subject: "system",
+      event_type: LIVE_EVENT.PERIOD_END, player_id: null, related_player_id: null,
+      staff_id: null, foul_kind: null, is_void: false,
+      metadata: { period, closesLateActions: late.map(e => e.id), replacesEnd: end.id },
+    }],
+  };
+}
+
+export function confirmLateFinalActions() {
+  const snapshot = buildLiveReviewSnapshot();
+  const plan = planLateFinalClose(snapshot);
+  if (!plan) throw new Error("Las acciones requieren una revisión manual del reloj o del periodo.");
+  saveLiveEvents(plan.events);
+  return plan.count;
 }

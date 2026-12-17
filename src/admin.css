@@ -285,3 +285,15 @@
     padding: 1rem;
   }
 }
+
+/* Shared admin navigation and agenda. */
+.admin-agenda { margin-top: 1rem; }
+.admin-agenda h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.admin-agenda__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; padding-bottom: .75rem; border-bottom: 1px solid rgba(212,175,55,.18); }
+.admin-agenda__row p { margin: .25rem 0 0; color: var(--color-ink-dim); }
+.admin-filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.admin-filter-bar .btn[aria-pressed="true"] { border-color: var(--color-gold); color: var(--color-gold); }
+.admin-fantasy-page [hidden] { display: none !important; }
+.admin-module__action { text-decoration: none; }
+.admin-players__form-card summary { cursor: pointer; }
+.admin-players__form-card[open] summary { margin-bottom: 1rem; }
