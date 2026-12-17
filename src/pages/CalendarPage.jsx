@@ -4,6 +4,8 @@ import { useSeason } from "../context/SeasonContext.jsx";
 import { getMatches } from "../lib/data.js";
 import { supabase } from "../lib/supabaseClient.js";
 import MatchTypeFilter from "../components/MatchTypeFilter.jsx";
+import TeamCrest from "../components/TeamCrest.jsx";
+import LeagueRoundResults from "../components/LeagueRoundResults.jsx";
 import PublicLiveBanner from "../components/PublicLiveBanner.jsx";
 import "../home-dashboard.css";
 
@@ -46,7 +48,7 @@ export default function CalendarPage() {
         {data.fixtureError ? <p role="status">El calendario federativo no está disponible.</p> : !upcoming.length ? <p className="text-dim">No hay próximos encuentros en el calendario disponible.</p> : <div className="home-panel home-match-list">
           {upcoming.map(f => <div className="home-match-row" key={f.round + ":" + f.home_key + ":" + f.away_key}>
             <time className="home-match-date" dateTime={f.date}>{formatDate(f.date)}</time>
-            <div className="home-match-opponent"><strong>{f.home_key === "gazalbide" ? f.away_name : f.home_name}</strong><span>Jornada {f.round} · {f.home_key === "gazalbide" ? "Local" : "Visitante"}</span></div>
+            <div className="calendar-club-match"><TeamCrest name={f.home_name} teamKey={f.home_key} /><strong>{f.home_name}</strong><span className="calendar-club-match__versus">vs</span><TeamCrest name={f.away_name} teamKey={f.away_key} /><strong>{f.away_name}</strong><small>Jornada {f.round} · {f.home_key === "gazalbide" ? "Local" : "Visitante"}</small></div>
           </div>)}
         </div>}
       </section>}
@@ -54,15 +56,12 @@ export default function CalendarPage() {
         <h2>Resultados publicados</h2>
         {!data.results.length ? <p className="text-dim">Todavía no hay resultados publicados.</p> : <div className="home-panel home-match-list">
           {data.results.map(match => <div className="calendar-result home-match-row" key={match.id}>
-            <Link to={`/partido/${encodeURIComponent(match.id)}`} className="home-match-opponent"><strong>{match.opponent}</strong><span>{formatDate(match.date)} · {match.gazal_pts}–{match.opp_pts}</span></Link>
+            <Link to={`/partido/${encodeURIComponent(match.id)}`} className="calendar-published-link" aria-label={`Estadísticas: Gazalbide ${match.gazal_pts} – ${match.opp_pts} ${match.opponent}`}><div className="calendar-published-link__teams"><TeamCrest name="Gazalbide" /><strong>{match.gazal_pts} – {match.opp_pts}</strong><TeamCrest name={match.opponent} /></div><div className="home-match-opponent"><strong>{match.opponent}</strong><span>{formatDate(match.date)}</span></div></Link>
             {Number(match.publication_version) > 0 && <Link className="calendar-live-link" to={`/live/${encodeURIComponent(match.id)}`} aria-label={`Live Center: ${match.opponent}`}>Live Center</Link>}
           </div>)}
         </div>}
       </section>
-      {competition === "league" && data.fixtures.length > 0 && <details className="home-panel calendar-group">
-        <summary>Resultados del grupo · Basketaraba</summary>
-        {data.fixtures.filter(f => f.home_score != null).slice().reverse().map(f => <div key={f.round + ":" + f.home_key + ":" + f.away_key} className="calendar-group-row"><span>{formatDate(f.date)} · {f.home_name} – {f.away_name}</span><strong>{f.home_score}–{f.away_score}</strong></div>)}
-      </details>}
+      {competition === "league" && data.fixtures.length > 0 && <LeagueRoundResults key={activeSeason.id} fixtures={data.fixtures} />}
     </>}
   </section>;
 }
