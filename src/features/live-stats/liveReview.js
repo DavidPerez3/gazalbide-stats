@@ -440,6 +440,49 @@ export function buildLiveReviewSnapshot() {
   return snapshot;
 }
 
+// Rebuild the recorded time from the closed lineup stints, which use the
+// match clock rather than the device timer. Do not invent time for missing stints.
+export function planPlayerMinutesRepair(snapshot) {
+  const { state, events, players, lineupSummary } = snapshot || {};
+  if (!state || state.clockRunning || state.clockMs !== 0 || state.period < 4 ||
+      !activeEvents(events).some(event => event.event_type === LIVE_EVENT.PERIOD_END && Number(event.period) === state.period)) return null;
+  if (!players?.length || !lineupSummary?.length) return null;
+  const expectedMs = expectedGameDurationMs(state.period);
+  const played = new Map(players.map(player => [String(player.id), 0]));
+  let duration = 0;
+  for (const lineup of lineupSummary) {
+    const ids = (lineup.lineupIds || []).map(String);
+    const ms = Number(lineup.durationMs);
+    if (!Number.isFinite(ms) || ms < 0 || ids.length !== LIVE_STATS_CONFIG.maxOnCourt ||
+        new Set(ids).size !== ids.length || ids.some(id => !played.has(id))) return null;
+    duration += ms;
+    for (const id of ids) played.set(id, played.get(id) + ms);
+  }
+  if (!duration || Math.abs(duration - expectedMs) > LINEUP_TOLERANCE_MS) return null;
+  // Round the published times to whole seconds and distribute rounding remainders
+  // so the official box score sums to exactly five times the match duration.
+  const seconds = expectedMs * LIVE_STATS_CONFIG.maxOnCourt / 1000;
+  const rows = [...played].map(([id, ms]) => {
+    const exact = ms * expectedMs / duration / 1000;
+    return { id, seconds: Math.floor(exact), fraction: exact % 1 };
+  }).sort((a, b) => b.fraction - a.fraction);
+  const remainder = seconds - rows.reduce((sum, row) => sum + row.seconds, 0);
+  for (let i = 0; i < remainder; i++) rows[i].seconds++;
+  return Object.fromEntries(rows.map(row => [row.id, row.seconds * 1000]));
+}
+
+export function repairPlayerMinutes() {
+  const snapshot = buildLiveReviewSnapshot();
+  const playedMs = planPlayerMinutesRepair(snapshot);
+  if (!playedMs) throw new Error("No hay quintetos completos para recalcular los minutos.");
+  saveLiveRuntime({
+    ...snapshot.state,
+    players: Object.fromEntries(Object.entries(snapshot.state.players).map(([id, player]) => [
+      id, { ...player, playedMs: playedMs[id] },
+    ])),
+  });
+}
+
 export function reopenFinalPeriodForCorrection() {
   const snapshot = buildLiveReviewSnapshot();
   if (!snapshot) throw new Error("No hay un partido Live que reabrir.");

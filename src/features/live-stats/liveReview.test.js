@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { validateLiveReview, planLateFinalClose } from "./liveReview.js";
+import { validateLiveReview, planLateFinalClose, planPlayerMinutesRepair } from "./liveReview.js";
 
 vi.mock("./localSession.js", () => ({
   loadLiveEvents: vi.fn(),
@@ -67,4 +67,28 @@ it("can explicitly reclose a final period after a late 0:00 action, preserving a
   expect(planned.events.find(e => e.id === "late")).toEqual(scoring);
   expect(planned.events.at(-1)).toMatchObject({ id: "new-end", event_type: "PERIOD_END", period: 4, clock_ms: 0 });
   expect(planLateFinalClose({ state, events: [action, end, { ...scoring, clock_ms: 5000 }] })).toBeNull();
+});
+
+
+describe("Player minutes repair", () => {
+  const snapshot = {
+    state: { period: 4, clockMs: 0, clockRunning: false },
+    events: [end],
+    players: Array.from({ length: 7 }, (_, index) => ({ id: String(index + 1), playedMs: 1 })),
+    lineupSummary: [
+      { lineupIds: ["1", "2", "3", "4", "5"], durationMs: 1_200_400 },
+      { lineupIds: ["1", "2", "3", "4", "6"], durationMs: 1_199_600 },
+    ],
+  };
+  it("recalculates minutes from lineups and preserves exact official team seconds, including DNP", () => {
+    const times = planPlayerMinutesRepair(snapshot);
+    expect(times).toEqual({ 1: 2_400_000, 2: 2_400_000, 3: 2_400_000, 4: 2_400_000, 5: 1_200_000, 6: 1_200_000, 7: 0 });
+    expect(Object.values(times).reduce((sum, ms) => sum + ms, 0)).toBe(12_000_000);
+  });
+  it("refuses partial or inconsistent lineup records and unfinished games", () => {
+    expect(planPlayerMinutesRepair({ ...snapshot, lineupSummary: snapshot.lineupSummary.slice(0, 1) })).toBeNull();
+    expect(planPlayerMinutesRepair({ ...snapshot, lineupSummary: [{ lineupIds: ["1", "1", "3", "4", "5"], durationMs: 2_400_000 }] })).toBeNull();
+    expect(planPlayerMinutesRepair({ ...snapshot, state: { ...snapshot.state, clockMs: 1 } })).toBeNull();
+    expect(planPlayerMinutesRepair({ ...snapshot, events: [] })).toBeNull();
+  });
 });

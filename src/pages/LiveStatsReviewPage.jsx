@@ -5,6 +5,8 @@ import {
   reopenFinalPeriodForCorrection,
   confirmLateFinalActions,
   planLateFinalClose,
+  planPlayerMinutesRepair,
+  repairPlayerMinutes,
 } from "../features/live-stats/liveReview.js";
 import { publishLiveReview } from "../features/live-stats/livePublication.js";
 import { clearLiveSession } from "../features/live-stats/localSession.js";
@@ -142,6 +144,13 @@ export default function LiveStatsReviewPage() {
     catch (error) { setActionError(error.message); }
   }
 
+  const minutesRepair = issues.some(issue => issue.code === "player-minutes-total" || issue.code === "player-minutes-small-difference") && planPlayerMinutesRepair(snapshot);
+  function correctMinutes() {
+    if (!window.confirm("¿Recalcular los minutos a partir de los quintetos y el reloj registrados? Se conservarán el marcador y todas las acciones.")) return;
+    try { repairPlayerMinutes(); setActionError(""); setRefreshKey(value => value + 1); }
+    catch (error) { setActionError(error.message); }
+  }
+
   function openHistory() {
     navigate("/admin/live?panel=history");
   }
@@ -247,7 +256,7 @@ export default function LiveStatsReviewPage() {
             {issues.map((issue) => (
               <article key={issue.code} className={`live-review__issue live-review__issue--${issue.level}`}>
                 <span>{issueLabel(issue.level)}</span>
-                <div><strong>{issue.title}</strong><p>{issue.detail}</p>{issue.code === "events-after-final-end" && lateRepair && <button className="btn" type="button" onClick={confirmLate}>Confirmar {lateRepair.count} acciones al final</button>}</div>
+                <div><strong>{issue.title}</strong><p>{issue.detail}</p>{issue.code === "events-after-final-end" && lateRepair && <button className="btn" type="button" onClick={confirmLate}>Confirmar {lateRepair.count} acciones al final</button>}{minutesRepair && (issue.code === "player-minutes-total" || issue.code === "player-minutes-small-difference") && <button className="btn" type="button" onClick={correctMinutes}>Recalcular minutos</button>}</div>
               </article>
             ))}
           </div>
